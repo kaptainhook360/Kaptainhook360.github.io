@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonymous Petition – Voice of the People</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #007bff;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.story {
+  background: #eaeaea;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+.counter {
+  text-align: center;
+  font-weight: bold;
+  margin: 15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Anonymous Petition – Voice of the People</h1>
+
+<p class="counter">Signatures: <span id="count">0</span></p>
+
+<button onclick="signPetition()">Sign the Petition</button>
+
+<textarea id="comment" placeholder="Share your story anonymously..."></textarea>
+<button onclick="postComment()">Post Comment</button>
+
+<div id="stories"></div>
+</div>
+
+<script>
+let signatures = localStorage.getItem("signatures") || 0;
+document.getElementById("count").innerText = signatures;
+
+function signPetition() {
+  signatures++;
+  localStorage.setItem("signatures", signatures);
+  document.getElementById("count").innerText = signatures;
+  alert("Thank you for signing anonymously.");
+}
+
+let stories = JSON.parse(localStorage.getItem("stories")) || [];
+
+stories.forEach(showStory);
+
+function postComment() {
+  const text = document.getElementById("comment").value;
+  if (!text) return;
+
+  const story = { text };
+  stories.push(story);
+  localStorage.setItem("stories", JSON.stringify(stories));
+
+  showStory(story);
+  document.getElementById("comment").value = "";
+}
+
+function showStory(story) {
+  const div = document.createElement("div");
+  div.className = "story";
+  div.innerHTML = "<strong>Anonymous:</strong> " + story.text;
+  document.getElementById("stories").prepend(div);
+}
+</script>
+
+</body>
+</html>
